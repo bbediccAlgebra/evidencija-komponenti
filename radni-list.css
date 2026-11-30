@@ -90,6 +90,17 @@
     margin: 0;
 }
 
+.okvir-skice {
+    border: 8px solid var(--boja-ruba);
+    border-image-source: url("media/rub-skice.png");
+    border-image-slice: 8;
+    border-image-repeat: round;
+}
+
+.skica-radnog-lista iframe {
+    display: block;
+}
+
 .skica-radnog-lista iframe,
 .skica-radnog-lista img {
     width: 100%;
@@ -145,6 +156,11 @@
 
     .stranica-radnog-lista .samo-ispis {
         display: block;
+    }
+
+    .stranica-radnog-lista .okvir-skice {
+        border: 1px solid #b9c7bf;
+        border-image-source: none;
     }
 
     .stranica-radnog-lista #glavni-sadrzaj {

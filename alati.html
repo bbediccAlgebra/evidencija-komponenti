@@ -74,6 +74,34 @@
                     <p class="pomoc-polja">Gotovi primjeri rade bez JavaScripta. Slobodan izbor boja i izračun planirani su kasnije.</p>
                 </div>
             </section>
+            <section class="unos-panel" aria-labelledby="naslov-probnog-pin-a">
+                <div class="opis-unosa">
+                    <h2 id="naslov-probnog-pin-a">Provjera formata PIN-a</h2>
+                    <p id="uputa-probnog-pin-a">Upiši četiri izmišljene znamenke. Preglednik provjerava format bez slanja PIN-a.</p>
+                </div>
+                <form class="forma-evidencije" method="get" action="alati.html#valjan-probni-pin">
+                    <p class="polje-puna-sirina">
+                        <label for="probni-pin">Probni PIN</label>
+                        <input
+                            type="password"
+                            id="probni-pin"
+                            inputmode="numeric"
+                            pattern="[0-9]{4}"
+                            maxlength="4"
+                            autocomplete="off"
+                            title="Upiši četiri znamenke od 0 do 9."
+                            aria-describedby="uputa-probnog-pin-a"
+                            required
+                        >
+                    </p>
+                    <div class="radnje-forme">
+                        <button class="gumb-glavni" type="submit">Provjeri format</button>
+                    </div>
+                    <p class="polje-puna-sirina rezultat-probnog-pin-a" id="valjan-probni-pin">
+                        Format je ispravan. Probni unos prihvaća četiri znamenke.
+                    </p>
+                </form>
+            </section>
             <section class="most-do-vodica">
                 <div>
                     <h2>Želiš prvo upoznati komponente?</h2>

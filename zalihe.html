@@ -212,12 +212,13 @@
                     </p>
                     <p>
                         <label for="projekt-promjene">Projekt (ako se odnosi na njega)</label>
-                        <select id="projekt-promjene" name="projekt">
+                        <select id="projekt-promjene" name="projekt" aria-describedby="pomoc-projekta-promjene">
                             <option value="">Opći rad / bez projekta</option>
                             <option value="led-signalizacija">LED signalizacija</option>
                             <option value="semafor">Semafor</option>
                             <option value="testna-plocica">Testna pločica</option>
                         </select>
+                        <small class="pomoc-polja" id="pomoc-projekta-promjene">Odaberi projekt ako želiš povezati potrošnju s njim.</small>
                     </p>
                     <p class="polje-puna-sirina">
                         <label for="razlog-promjene">Razlog ili namjena</label>
@@ -289,11 +290,35 @@
                         >
                         <small class="pomoc-polja">Od 0 do 1000 komada. Nula znači da dio tek planiraš nabaviti.</small>
                     </p>
+                    <p>
+                        <label for="fotografija-komponente">Fotografija komponente (neobavezno)</label>
+                        <input
+                            type="file"
+                            id="fotografija-komponente"
+                            accept="image/jpeg,image/png,image/webp"
+                            aria-describedby="pomoc-fotografije"
+                        >
+                        <small class="pomoc-polja" id="pomoc-fotografije">Možeš odabrati JPEG, PNG ili WebP sliku. Zasad ostaje na tvojem uređaju.</small>
+                    </p>
+                    <p>
+                        <label for="prag-niske-zalihe">Prag niske zalihe</label>
+                        <input
+                            type="range"
+                            id="prag-niske-zalihe"
+                            name="prag-niske-zalihe"
+                            min="0"
+                            max="20"
+                            step="1"
+                            value="5"
+                            aria-describedby="pomoc-praga"
+                        >
+                        <small class="pomoc-polja" id="pomoc-praga">Od 0 do 20 komada, početno 5. Na tom pragu ili ispod njega prikazivat će se upozorenje.</small>
+                    </p>
                     <div class="radnje-forme">
-                        <span class="uputa-forme" id="napomena-nove-komponente">Sva polja su obavezna. Probni unos se ne sprema.</span>
+                        <span class="uputa-forme" id="napomena-nove-komponente">Naziv, vrsta i početna količina su obavezni. Probni unos se ne sprema.</span>
                         <div class="gumbi-forme">
                             <button class="gumb-ocisti" type="reset">Očisti unos</button>
-                            <button class="gumb-glavni" type="submit">Provjeri unos</button>
+                            <input class="gumb-glavni" type="submit" value="Provjeri unos">
                         </div>
                     </div>
                 </form>

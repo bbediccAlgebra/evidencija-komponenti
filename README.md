@@ -13,6 +13,7 @@ Evidento je studentski projekt za evidenciju elektroničkih komponenti, planiran
 - **Projekti** — ogledni projekti sa statusima, planom dijelova i dosadašnjom potrošnjom te obrazac za novi projekt.
 - **Alati** — pristup istraživaču oznaka otpornika.
 - **Vodič** — objašnjenja otpornika, kondenzatora i LED diode te česta pitanja.
+- **Radni list** — popis dijelova, kontrolna lista, skica i prikaz za ispis projekta LED signalizacije.
 
 ## Logika evidencije
 
@@ -26,7 +27,7 @@ Planiranje komponenti za projekt ne mijenja zalihe. Količina se smanjuje tek ev
 
 Projekt je HTML/CSS prototip. Tablice, projektne kartice i rezultati istraživača otpornika unaprijed su napisani u HTML-u.
 
-Forme provjeravaju obavezna polja i dopuštene raspone. Slanje koristi metodu GET: vrijednosti se pojavljuju u adresi stranice, ali se ne spremaju niti ažuriraju prikaz. Gumbi za čišćenje vraćaju početne vrijednosti polja.
+Forme provjeravaju obavezna polja i dopuštene raspone. Kod GET slanja u adresu ulaze samo imenovana polja, a unos se još ne sprema. Probni PIN i fotografija nemaju atribut `name`, pa se njihove vrijednosti ne uključuju u slanje. Gumbi za čišćenje vraćaju početne vrijednosti polja.
 
 Izbornik Zalihe, projektni detalji i česta pitanja rade pomoću oznaka details i summary. Odabir primjera otpornika i pogleda koristi radio polja i CSS selektore :checked i :has(). Prikaz otpornika CSS je ilustracija s dojmom dubine, a ne pravi 3D model.
 
@@ -37,6 +38,7 @@ Izbornik Zalihe, projektni detalji i česta pitanja rade pomoću oznaka details 
 - CSS tranzicije za promjene boje, položaja i sjena.
 - `style.css` sadrži zajedničke stilove.
 - `otpornici-stilovi.css` sadrži stilove istraživača i koristi se samo na stranicama Alati i Oznake otpornika.
+- `radni-list.css` sadrži izgled radnog lista i pravila za ispis.
 - `media/` sadrži logo i ilustracije.
 - Git i GitHub koriste se za verzioniranje. Veća reorganizacija razvija se u grani `feature/zalihe-projekti-alati`.
 
@@ -48,6 +50,8 @@ Otvori `index.html` u pregledniku ili koristi Live Server u Visual Studio Codeu.
 
 ## Sljedeća faza
 
-JavaScriptom treba dodati spremanje podataka, stvaranje i brisanje stavki, provjeru potrošnje prema zalihi, povezivanje projekata, filtriranje i učitavanje JSON podataka. Istraživač otpornika kasnije može dobiti slobodan odabir prstenova i automatski izračun.
+Prvi JavaScript korak je obrazac `forma-promjene` na Zalihama. Odabir u polju `vrsta-promjene` omogućit će polje `projekt-promjene` samo za potrošnju. Slanje obrasca zatim treba provjeriti prema dostupnoj zalihi, izračunati preostalu količinu i osvježiti tablice `tablica-zaliha` i `tablica-promjena`.
+
+Nakon toga slijede spremanje podataka, stvaranje i brisanje stavki, povezivanje projekata, filtriranje, učitavanje JSON podataka, vremenska funkcija i tri primjene jQueryja. Fotografija, prag niske zalihe i boja projekta već imaju pripremljena polja u obrascima.
 
 Za završetak projekta potrebno je postupno pokriti i preostale kriterije projektnog zadatka. Trenutni prototip još ne predstavlja završenu aplikaciju.

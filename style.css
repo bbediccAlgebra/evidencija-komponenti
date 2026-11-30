@@ -738,7 +738,11 @@ label {
     font-weight: 600;
 }
 
-input:not([type="hidden"]):not([type="radio"]),
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="password"],
+input[type="file"],
 select,
 textarea {
     width: 100%;
@@ -752,6 +756,34 @@ textarea {
     border-radius: 9px;
     transition-property: border-color, box-shadow;
     transition-duration: 0.2s;
+}
+
+input[type="file"]::file-selector-button {
+    margin-right: 10px;
+    padding: 5px 10px;
+    font: inherit;
+    color: var(--boja-teksta);
+    background: var(--pozadina-naglaska);
+    border: 1px solid var(--boja-ruba);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+input[type="range"] {
+    width: 100%;
+    margin: 12px 0;
+    accent-color: var(--naglasena-boja);
+    cursor: pointer;
+}
+
+input[type="color"] {
+    width: 64px;
+    height: 44px;
+    padding: 4px;
+    background: var(--pozadina-polja);
+    border: 1px solid #565d63;
+    border-radius: 9px;
+    cursor: pointer;
 }
 
 input::placeholder,
@@ -803,6 +835,16 @@ textarea {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+}
+
+/* Rezultat probnog PIN-a prikazuje se kad adresa cilja njegov identifikator. */
+.rezultat-probnog-pin-a {
+    display: none;
+    color: var(--naglasena-boja);
+}
+
+.rezultat-probnog-pin-a:target {
+    display: block;
 }
 
 /* Projektne kartice */
