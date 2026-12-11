@@ -1,7 +1,3 @@
-.povratak-na-projekte {
-    font-size: 14px;
-}
-
 .uvod-radnog-lista {
     display: flex;
     flex-wrap: wrap;
@@ -26,12 +22,6 @@
 .uputa-za-ispis p {
     margin: 6px 0 0;
     font-size: 13px;
-}
-
-.uputa-za-ispis kbd {
-    padding: 2px 6px;
-    border: 1px solid var(--boja-ruba);
-    border-radius: 4px;
 }
 
 .raspored-pripreme {

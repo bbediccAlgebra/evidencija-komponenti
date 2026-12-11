@@ -49,17 +49,11 @@
     perspective: 800px;
 }
 
-.natpis-scene,
 .opis-scene {
     position: absolute;
     color: #b5c9c1;
     font-size: 11px;
     letter-spacing: 1px;
-}
-
-.natpis-scene {
-    top: 20px;
-    left: 20px;
 }
 
 .opis-scene {

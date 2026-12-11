@@ -91,7 +91,7 @@ p:last-child {
     transform: translateY(0);
 }
 
-/* Zaglavlje, navigacija i izbornik zaliha */
+/* Zaglavlje i navigacija */
 #zaglavlje {
     position: relative;
     z-index: 20;
@@ -128,8 +128,7 @@ p:last-child {
     min-width: 0;
 }
 
-#navigacija > a,
-.izbornik-zaliha > summary {
+#navigacija > a {
     display: block;
     padding: 7px 12px;
     margin: 0;
@@ -144,92 +143,16 @@ p:last-child {
     transition-duration: 0.2s;
 }
 
-.izbornik-zaliha > summary {
-    list-style: none;
-}
-
-.izbornik-zaliha > summary::-webkit-details-marker {
-    display: none;
-}
-
-.izbornik-zaliha > summary span {
-    margin-left: 5px;
-}
-
-#navigacija > a:hover,
-.izbornik-zaliha > summary:hover,
-.izbornik-zaliha[open] > summary {
+#navigacija > a:hover {
     color: var(--boja-teksta);
     background: var(--pozadina-polja);
     text-decoration: none;
 }
 
-#navigacija > a[aria-current="page"],
-.izbornik-zaliha > .aktivna-stavka {
+#navigacija > a[aria-current] {
     color: var(--naglasena-boja);
     background: var(--pozadina-naglaska);
     border-color: #5ee0b526;
-}
-
-/* izbornik se pozicionira prema navigaciji */
-.padajuci-izbornik {
-    position: absolute;
-    top: calc(100% + 12px);
-    right: 0;
-    display: flex;
-    width: 650px;
-    max-width: calc(100vw - 48px);
-    overflow: hidden;
-    background: var(--pozadina-kartice);
-    border: 1px solid #59615c;
-    border-radius: 14px;
-    box-shadow: 0 24px 60px #00000088;
-}
-
-.opis-izbornika {
-    flex-grow: 1;
-    flex-shrink: 1;
-    flex-basis: 200px;
-    padding: 26px;
-    background: #101513;
-    border-right: 1px solid var(--boja-ruba);
-}
-
-.opis-izbornika strong {
-    color: var(--naglasena-boja);
-}
-
-.opis-izbornika p {
-    margin: 10px 0 0;
-    font-size: 13px;
-}
-
-.poveznice-izbornika {
-    flex-grow: 2;
-    flex-shrink: 1;
-    flex-basis: 300px;
-    padding: 10px;
-}
-
-.poveznice-izbornika a {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    padding: 12px 16px;
-    color: var(--boja-teksta);
-    border-radius: 8px;
-    transition-property: background-color;
-    transition-duration: 0.2s;
-}
-
-.poveznice-izbornika a:hover {
-    background: var(--pozadina-polja);
-    text-decoration: none;
-}
-
-.poveznice-izbornika a span {
-    color: var(--boja-sporednog-teksta);
-    font-size: 12px;
 }
 
 /* Zajednički raspored stranica */
@@ -273,17 +196,6 @@ article[id] {
     letter-spacing: 1.4px;
 }
 
-.uvod-stranice {
-    padding: 20px 0 10px;
-    margin-bottom: 28px;
-    text-align: center;
-}
-
-.uvod-stranice p {
-    max-width: 740px;
-    margin: 0 auto;
-}
-
 .obavijest-prototipa {
     padding: 12px 18px;
     margin-bottom: 24px;
@@ -294,8 +206,7 @@ article[id] {
     border-radius: 10px;
 }
 
-.naslov-panela,
-.vrh-projekta {
+.naslov-panela {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -316,7 +227,6 @@ article[id] {
     font-size: 14px;
 }
 
-.oznaka-pregleda,
 .status {
     display: inline-block;
     padding: 6px 11px;
@@ -376,7 +286,7 @@ article[id] {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 660px;
+    min-height: 560px;
     padding: 64px 28px;
     overflow: hidden;
     background: var(--pozadina-stranice);
@@ -449,18 +359,13 @@ article[id] {
     color: #d2ddd8;
 }
 
-.napomena-pocetne {
-    font-size: 12px;
-}
-
 .naslov-sekcije {
     margin-bottom: 28px;
     text-align: center;
 }
 
 /* Zajednički raspored kartica */
-.kartice-pocetne,
-.popis-projekata {
+.kartice-pocetne {
     display: flex;
     flex-wrap: wrap;
     gap: 22px;
@@ -481,20 +386,17 @@ article[id] {
     border-radius: 14px;
 }
 
-.broj-kartice {
-    display: block;
-    margin-bottom: 20px;
-    color: var(--naglasena-boja);
-    font-size: 28px;
-    font-weight: 800;
-}
-
 .kartica-pocetne p {
     font-size: 14px;
 }
 
 .kartica-pocetne .gumb-glavni {
     /* automatski razmak drži gumbe pri dnu kartice */
+    margin-top: auto;
+}
+
+.kartica-pocetne .gumb-ocisti {
+    align-self: center;
     margin-top: auto;
 }
 
@@ -577,7 +479,91 @@ table {
 }
 
 #tablica-zaliha {
-    min-width: 780px;
+    min-width: 0;
+}
+
+.raspored-inventara {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(310px, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.raspored-inventara[hidden] {
+    display: none;
+}
+
+.filtri-zalihe {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(138px, auto);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.filtri-zalihe select,
+#forma-nabave select {
+    min-height: 49px;
+}
+
+.broj-rezultata {
+    margin: 14px 0 0;
+}
+
+.broj-rezultata ~ .omotac-tablice {
+    margin-top: 10px;
+}
+
+.prazan-prikaz {
+    margin-top: 12px;
+    padding: 18px;
+    background: var(--pozadina-polja);
+    border-radius: 10px;
+}
+
+#tablica-zaliha th small {
+    display: block;
+    margin-top: 2px;
+    color: var(--boja-sporednog-teksta);
+    font-weight: 400;
+}
+
+#tablica-zaliha .stanje-zalihe {
+    background: none;
+    font-size: 16px;
+}
+
+#tablica-zaliha .nema-zalihe {
+    color: #e5ba76;
+}
+
+.radnja-retka {
+    text-align: right;
+}
+
+.gumb-retka {
+    padding: 8px 11px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+#forma-nabave > p {
+    flex-basis: 100%;
+}
+
+#forma-nabave .gumb-glavni {
+    width: 100%;
+}
+
+.radionica-zaliha {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 24px;
+}
+
+.radionica-zaliha > section {
+    margin-bottom: 0;
 }
 
 caption {
@@ -641,36 +627,6 @@ tbody tr:hover > * {
     box-shadow: inset 4px 0 var(--naglasena-boja);
 }
 
-.kategorija {
-    display: inline-block;
-    padding: 5px 10px;
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
-    border-radius: 20px;
-}
-
-.kategorija-otpornik {
-    color: #a9c9ff;
-    background: #1e2b40;
-}
-
-.kategorija-kondenzator {
-    color: #d3b4fa;
-    background: #2e243b;
-}
-
-.kategorija-led {
-    color: #a0dec2;
-    background: #18372d;
-}
-
-.promjena-dodavanje {
-    color: #8ceccd;
-    white-space: nowrap;
-}
-
-.promjena-potrosnja,
 .nedostaje {
     color: #f1be87;
 }
@@ -712,9 +668,8 @@ tbody tr:hover > * {
     margin: 0;
 }
 
-#forma-nove-komponente {
-    max-width: 850px;
-    margin-top: 24px;
+.obrazac-radionice {
+    margin-top: 20px;
 }
 
 .forma-evidencije > p {
@@ -730,6 +685,27 @@ tbody tr:hover > * {
     flex-basis: 100%;
 }
 
+.dodatna-polja {
+    min-width: 0;
+    padding: 14px 16px;
+    margin: 0;
+    border: 1px solid var(--boja-ruba);
+    border-radius: 10px;
+}
+
+.dodatna-polja summary {
+    color: var(--naglasena-boja);
+    cursor: pointer;
+}
+
+.dodatna-polja details {
+    margin-top: 16px;
+}
+
+.dodatna-polja p {
+    margin: 16px 0 0;
+}
+
 label {
     display: block;
     margin-bottom: 8px;
@@ -739,6 +715,7 @@ label {
 }
 
 input[type="text"],
+input[type="search"],
 input[type="number"],
 input[type="date"],
 input[type="password"],
@@ -774,6 +751,24 @@ input[type="range"] {
     margin: 12px 0;
     accent-color: var(--naglasena-boja);
     cursor: pointer;
+}
+
+.odabir-praga {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.odabir-praga input {
+    min-width: 0;
+}
+
+#vrijednost-praga {
+    min-width: 2ch;
+    color: var(--naglasena-boja);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    text-align: center;
 }
 
 input[type="color"] {
@@ -847,90 +842,150 @@ textarea {
     display: block;
 }
 
-/* Projektne kartice */
-.popis-projekata {
-    align-items: stretch;
-    margin-bottom: 28px;
+/* Projekti i radionica */
+.naslov-radionice {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.otvori-projekte {
+    margin-top: 24px;
+}
+
+.naslov-radionice h1 {
+    margin: 0 0 6px;
+    font-size: clamp(32px, 5vw, 48px);
+    overflow-wrap: anywhere;
+}
+
+.naslov-radionice p {
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+.naslov-radionice [hidden],
+.radionica-zaliha[hidden] {
+    display: none;
+}
+
+.mreza-projekata {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
 }
 
 .kartica-projekta {
-    flex-grow: 1;
-    flex-shrink: 1;
-    flex-basis: 340px;
+    position: relative;
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     margin: 0;
-    padding: 26px;
-}
-
-.vrh-projekta .broj-kartice {
-    margin: 0;
-    font-size: 20px;
+    border-top: 3px solid var(--boja-projekta, var(--naglasena-boja));
+    overflow-wrap: anywhere;
 }
 
 .kartica-projekta h2 {
+    margin: 14px 0 8px;
     font-size: 23px;
 }
 
-.kartica-projekta > p {
+.kartica-projekta p {
+    flex-grow: 1;
     font-size: 14px;
 }
 
-.status-planirano {
-    color: #d3b4fa;
-    background: #2e243b;
-    border-color: #504060;
+.kartica-projekta .poveznica-kartice::after {
+    position: absolute;
+    inset: 0;
+    content: "";
 }
 
-.status-izrada {
-    color: #f1ce93;
-    background: #342b1b;
-    border-color: #5d4d2b;
-}
-
-.status-zavrseno {
-    color: #a0dec2;
-    background: #18372d;
-    border-color: #2e5a48;
-}
-
-.projekt-podaci {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    margin-bottom: 24px;
-    color: #b7b9be;
-    font-size: 12px;
-}
-
-.detalji-projekta {
-    margin-top: auto;
-    border-top: 1px solid var(--boja-ruba);
-}
-
-.detalji-projekta summary {
-    padding: 16px 0;
+.podaci-kartice {
+    color: var(--boja-sporednog-teksta);
     font-size: 13px;
-    font-weight: 600;
+}
+
+.povratna-poveznica {
+    display: inline-block;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.zaglavlje-projekta {
+    padding: 22px;
+    border: 1px solid var(--boja-ruba);
+    border-radius: 16px;
+    background: var(--pozadina-kartice);
+}
+
+.zaglavlje-projekta .status {
+    margin-bottom: 9px;
+}
+
+#prikaz-naziva-projekta:focus {
+    outline: none;
+}
+
+#tablica-dijelova-projekta {
+    min-width: 0;
+}
+
+#tablica-dijelova-projekta td {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.odaberi-dio {
+    padding: 3px 0;
+    color: var(--naglasena-boja);
+    font: inherit;
+    text-align: left;
+    overflow-wrap: anywhere;
+    background: none;
+    border: 0;
     cursor: pointer;
 }
 
-.detalji-projekta[open] summary {
-    color: var(--naglasena-boja);
+.odaberi-dio:hover {
+    text-decoration: underline;
 }
 
-.detalji-projekta .omotac-tablice {
-    margin-top: 0;
+.povijest-projekta {
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
-.detalji-projekta table {
-    min-width: 340px;
+.povijest-projekta li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    padding: 12px 0;
+    border-top: 1px solid var(--boja-ruba);
 }
 
-.detalji-projekta th,
-.detalji-projekta td {
-    padding: 12px;
-    font-size: 12px;
+.povijest-projekta strong {
+    overflow-wrap: anywhere;
+}
+
+.povijest-projekta span {
+    color: var(--boja-sporednog-teksta);
+    font-size: 13px;
+}
+
+.poruka-obrasca {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.poruka-obrasca:empty {
+    position: absolute;
 }
 
 .poveznica-kartice {
@@ -1023,10 +1078,6 @@ textarea {
     margin: 0;
 }
 
-.putanja-stranice {
-    font-size: 13px;
-}
-
 /* Vodič i česta pitanja */
 #kartice-komponenti {
     display: grid;
@@ -1106,10 +1157,6 @@ textarea {
     font-size: 14px;
 }
 
-.stara-stranica {
-    text-align: center;
-}
-
 #podnozje {
     padding: 24px;
     text-align: center;
@@ -1123,7 +1170,9 @@ textarea {
 
 /* Prilagodba manjim ekranima */
 @media (max-width: 900px) {
-    #kartice-komponenti {
+    #kartice-komponenti,
+    .radionica-zaliha,
+    .raspored-inventara {
         grid-template-columns: 1fr;
     }
 }
@@ -1141,21 +1190,18 @@ textarea {
         gap: 4px;
     }
 
-    #navigacija > a,
-    .izbornik-zaliha > summary {
+    #navigacija > a {
         padding: 8px 9px;
         font-size: 13px;
     }
 
-    .padajuci-izbornik {
-        left: 0;
-        right: auto;
-        width: 650px;
-        max-width: calc(100vw - 32px);
-    }
 }
 
 @media (max-width: 600px) {
+    #navigacija > a {
+        padding-inline: 7px;
+    }
+
     #glavni-sadrzaj {
         margin: 24px auto 36px;
     }
@@ -1171,27 +1217,9 @@ textarea {
         font-size: 23px;
     }
 
-    .padajuci-izbornik {
-        flex-direction: column;
-    }
-
-    .opis-izbornika,
-    .poveznice-izbornika {
-        flex-basis: auto;
-    }
-
-    .opis-izbornika {
-        padding: 16px 20px;
-        border-right: 0;
-        border-bottom: 1px solid var(--boja-ruba);
-    }
-
-    .opis-izbornika p {
-        margin-top: 4px;
-    }
 
     #uvod-pocetne {
-        min-height: 600px;
+        min-height: 460px;
         padding: 44px 16px;
     }
 
@@ -1213,6 +1241,30 @@ textarea {
 
     .forma-evidencije > p {
         flex-basis: 100%;
+    }
+
+    #tablica-zaliha th,
+    #tablica-zaliha td,
+    #tablica-dijelova-projekta th,
+    #tablica-dijelova-projekta td {
+        padding: 12px 8px;
+        overflow-wrap: anywhere;
+    }
+
+    .filtri-zalihe {
+        grid-template-columns: 1fr;
+    }
+
+    .raspored-inventara {
+        gap: 16px;
+    }
+
+    .raspored-inventara > section {
+        margin-bottom: 0;
+    }
+
+    .gumb-retka {
+        padding-inline: 7px;
     }
 
     .unos-panel {
