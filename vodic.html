@@ -1,114 +1,97 @@
 <!DOCTYPE html>
 <html lang="hr">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta
-            name="description"
-            content="Evidento — evidencija elektroničkih komponenti, projekti i edukativni alati."
-        >
-        <title>Vodič | Evidento</title>
-        <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-            rel="stylesheet"
-        >
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <a class="preskoci-navigaciju" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
-        <header id="zaglavlje">
-            <div class="sadrzaj-zaglavlja">
-                <a id="poveznica-logo" href="index.html">
-                    <img id="logo" src="media/evidento-logo.png" alt="Evidento početna" width="2172" height="724">
-                </a>
-                <nav id="navigacija" aria-label="Glavna navigacija">
-                    <a href="index.html">Početna</a>
-                    <a href="zalihe.html">Zalihe</a>
-                    <a href="projekti.html">Projekti</a>
-                    <a href="alati.html">Alati</a>
-                    <a href="vodic.html" aria-current="page">Vodič</a>
-                </nav>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Evidento – planiranje elektroničkih projekata, zalihe komponenti i alati za radionicu.">
+    <title>Vodič | Evidento</title>
+    <link rel="icon" href="media/znak.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="preskoci" href="#sadrzaj">Preskoči na sadržaj</a>
+    <header class="zaglavlje">
+        <div class="sirina traka">
+            <a class="logo" href="index.html"><img src="media/znak.svg" alt="" width="34" height="34">Evidento</a>
+            <nav aria-label="Glavni izbornik">
+                <a href="index.html"><img class="ikona" src="media/ikone/pregled.svg" alt=""> Pregled</a>
+                <a href="projekti.html"><img class="ikona" src="media/ikone/projekti.svg" alt=""> Projekti</a>
+                <a href="zalihe.html"><img class="ikona" src="media/ikone/zalihe.svg" alt=""> Zalihe</a>
+                <a href="alati.html"><img class="ikona" src="media/ikone/alati.svg" alt=""> Alati</a>
+                <a href="vodic.html" aria-current="page"><img class="ikona" src="media/ikone/vodic.svg" alt=""> Vodič</a>
+            </nav>
+            <a id="obavijesti" class="ikonski" href="zalihe.html#nabava" aria-label="Dijelovi za nabavu">
+                <img class="ikona" src="media/ikone/zvono.svg" alt="">
+            </a>
+        </div>
+    </header>
+    <main id="sadrzaj" class="sirina">
+        <div class="naslov">
+            <div>
+                <h1>Vodič kroz dijelove</h1>
+                <p>Prepoznaj osnovne komponente i provjeri imaš li ih u radionici.</p>
             </div>
-        </header>
-        <main id="glavni-sadrzaj" tabindex="-1">
-            <div id="uvod-vodica" class="naslov-radionice">
-                <div>
-                    <h1>Vodič kroz dijelove</h1>
-                    <p>Čemu služe otpornik, kondenzator i LED dioda.</p>
-                </div>
-                <a class="gumb-ocisti" href="#cesta-pitanja">Česta pitanja</a>
-            </div>
-            <div id="kartice-komponenti">
-                <article class="kartica-komponente" id="vodic-otpornik">
-                    <span class="oznaka-komponente">R</span>
-                    <h2 class="naslov-komponente">Otpornik</h2>
-                    <p>
-                        Otpornik ograničava električnu struju.
-                        Njegov otpor izražava se u omima, oznakom Ω.
-                    </p>
-                    <h3>Primjer primjene</h3>
-                    <p>
-                        Spaja se u seriju s LED diodom kako bi
-                        ograničio struju i zaštitio je od oštećenja.
-                    </p>
-                    <a href="zalihe.html#komponenta-otpornik">Pronađi u tablici <span aria-hidden="true">→</span></a>
+            <a class="gumb obrub" href="#cesta-pitanja">
+                Česta pitanja
+                <span class="ikona" aria-hidden="true">→</span>
+            </a>
+        </div>
+        <div class="tok">
+            <div class="tri">
+                <article class="panel clanak" id="vodic-otpornik">
+                    <img src="media/otpornik.svg" alt="Otpornik s četiri prstena">
+                    <h2>Otpornik</h2>
+                    <p>Ograničava struju u strujnom krugu. Otpor se mjeri u omima (Ω). Prstenovi na tijelu otpornika označavaju vrijednost otpora i toleranciju.</p>
+                    <p>Na primjer, crvena, crvena i smeđa daju 22 × 10, odnosno 220 Ω. <a href="otpornici.html">Isprobaj druge boje.</a></p>
+                    <a class="poveznica" href="zalihe.html">
+                        Provjeri zalihe
+                        <span class="ikona" aria-hidden="true">→</span>
+                    </a>
                 </article>
-                <article class="kartica-komponente" id="vodic-kondenzator">
-                    <span class="oznaka-komponente">C</span>
-                    <h2 class="naslov-komponente">Kondenzator</h2>
-                    <p>
-                        Kondenzator pohranjuje električni naboj.
-                        Njegov kapacitet izražava se u faradima,
-                        a često koristimo mikrofarade, oznakom µF.
-                    </p>
-                    <h3>Primjer primjene</h3>
-                    <p>
-                        Koristi se u napajanjima za smanjivanje
-                        promjena napona.
-                    </p>
-                    <a href="zalihe.html#komponenta-kondenzator">Pronađi u tablici <span aria-hidden="true">→</span></a>
+                <article class="panel clanak" id="vodic-led">
+                    <img src="media/crvena.svg" alt="Crvena LED dioda">
+                    <h2>LED dioda</h2>
+                    <p>Svijetli kada kroz nju prolazi struja u propusnom smjeru. Ima dva priključka, anodu i katodu.</p>
+                    <p>U projektu Semafor tri diode različitih boja predstavljaju tri svjetla. Na <a href="radni-list-led.html">radnom listu</a> pogledaj primjer jedne signalne lampice.</p>
+                    <a class="poveznica" href="zalihe.html">
+                        Provjeri zalihe
+                        <span class="ikona" aria-hidden="true">→</span>
+                    </a>
                 </article>
-                <article class="kartica-komponente" id="vodic-led">
-                    <span class="oznaka-komponente">LED</span>
-                    <h2 class="naslov-komponente">LED dioda</h2>
-                    <p>
-                        LED dioda emitira svjetlost kada kroz nju
-                        prolazi struja u propusnom smjeru.
-                        Ima anodu i katodu te se mora pravilno spojiti.
-                    </p>
-                    <h3>Primjer primjene</h3>
-                    <p>
-                        Koristi se kao signalna lampica koja
-                        pokazuje je li uređaj uključen.
-                    </p>
-                    <a href="zalihe.html#komponenta-led">Pronađi u tablici <span aria-hidden="true">→</span></a>
+                <article class="panel clanak" id="vodic-kondenzator">
+                    <img src="media/kondenzator.svg" alt="Elektrolitski kondenzator">
+                    <h2>Kondenzator</h2>
+                    <p>Pohranjuje električni naboj. Kapacitet se mjeri u faradima (F). Jedan mikrofarad (µF) milijunti je dio farada.</p>
+                    <p>U napajanjima se kondenzatori koriste za ublažavanje promjena napona. Primjer u zalihama ima kapacitet 100 µF.</p>
+                    <a class="poveznica" href="zalihe.html">
+                        Provjeri zalihe
+                        <span class="ikona" aria-hidden="true">→</span>
+                    </a>
                 </article>
             </div>
-            <section id="cesta-pitanja" aria-labelledby="naslov-pitanja">
-                <h2 id="naslov-pitanja">Česta pitanja</h2>
-                <details>
-                    <summary>Što znače oznake Ω i µF?</summary>
-                    <p>Ω označava om, mjernu jedinicu električnog otpora.
-                        µF označava mikrofarad, milijunti dio farada, jedinice kapaciteta.</p>
-                </details>
+            <section class="panel" id="cesta-pitanja">
+                <h2>Česta pitanja</h2>
                 <details>
                     <summary>Zašto uz LED diodu koristimo otpornik?</summary>
-                    <p>Otpornik ograničava struju kroz LED diodu i tako je štiti
-                        od oštećenja. Vrijednost otpornika ovisi o naponu napajanja
-                        i karakteristikama diode.</p>
+                    <p>Serijski otpornik ograničava struju kroz diodu. Njegova vrijednost ovisi o napajanju i karakteristikama diode.</p>
                 </details>
                 <details>
-                    <summary>Kako su povezani zalihe, potrošnja i projekti?</summary>
-                    <p>Na <a href="zalihe.html">Zalihama</a> provjeri dostupne dijelove i upiši nabavu. Zaliha se smanjuje kad u <a href="projekti.html">projektu</a> upišeš potrošnju.</p>
+                    <summary>Koja je razlika između plana i potrošnje?</summary>
+                    <p>Plan opisuje koliko komada treba za cijeli projekt. Ako planiraš pet, ugradiš dva i imaš još jedan na zalihi, nedostaju ti dva. Plan ne rezervira dijelove za pojedini projekt.</p>
                 </details>
                 <details>
-                    <summary>Gdje mogu vidjeti potrošnju jednog projekta?</summary>
-                    <p>Otvori projekt i pogledaj povijest ispod tablice dijelova. U njoj su plan i potrošnja tog projekta.</p>
+                    <summary>Kako se sastavlja popis za nabavu?</summary>
+                    <p>Kad na zalihi ostane pet ili manje komada, dio se pojavi na popisu za nabavu. Nakon nabave nestaje s popisa čim ih ima barem šest.</p>
+                </details>
+                <details>
+                    <summary>Gdje su spremljeni moji podaci?</summary>
+                    <p>Projekti i zalihe ostaju u pregledniku na ovoj adresi. Otvori istu adresu u istom profilu preglednika kako bi nastavio rad. Brisanjem podataka web-mjesta brišeš i evidenciju.</p>
                 </details>
             </section>
-        </main>
-        <footer id="podnozje">
-            <p>Made with love by Borna Bedić for AI alati u razvoju softvera</p>
-        </footer>
-    </body>
+        </div>
+    </main>
+    <footer class="sirina">
+        <span>Evidento · Borna Bedić</span><span>AI alati u razvoju softvera</span>
+    </footer>
+</body>
 </html>

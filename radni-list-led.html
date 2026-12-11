@@ -1,135 +1,85 @@
 <!DOCTYPE html>
 <html lang="hr">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>LED signalizacija — radni list | Evidento</title>
-        <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-            rel="stylesheet"
-        >
-        <link rel="stylesheet" href="style.css">
-        <link rel="stylesheet" href="radni-list.css">
-    </head>
-    <body class="stranica-radnog-lista">
-        <a class="preskoci-navigaciju" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
-        <header id="zaglavlje">
-            <div class="sadrzaj-zaglavlja">
-                <a id="poveznica-logo" href="index.html">
-                    <img id="logo" src="media/evidento-logo.png" alt="Evidento početna" width="2172" height="724">
-                </a>
-                <nav id="navigacija" aria-label="Glavna navigacija">
-                    <a href="index.html">Početna</a>
-                    <a href="zalihe.html">Zalihe</a>
-                    <a href="projekti.html" aria-current="location">Projekti</a>
-                    <a href="alati.html">Alati</a>
-                    <a href="vodic.html">Vodič</a>
-                </nav>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Evidento – planiranje elektroničkih projekata, zalihe komponenti i alati za radionicu.">
+    <title>Radni list za LED | Evidento</title>
+    <link rel="icon" href="media/znak.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="radni-list.css">
+</head>
+<body>
+    <a class="preskoci" href="#sadrzaj">Preskoči na sadržaj</a>
+    <header class="zaglavlje">
+        <div class="sirina traka">
+            <a class="logo" href="index.html"><img src="media/znak.svg" alt="" width="34" height="34">Evidento</a>
+            <nav aria-label="Glavni izbornik">
+                <a href="index.html"><img class="ikona" src="media/ikone/pregled.svg" alt=""> Pregled</a>
+                <a href="projekti.html" aria-current="page"><img class="ikona" src="media/ikone/projekti.svg" alt=""> Projekti</a>
+                <a href="zalihe.html"><img class="ikona" src="media/ikone/zalihe.svg" alt=""> Zalihe</a>
+                <a href="alati.html"><img class="ikona" src="media/ikone/alati.svg" alt=""> Alati</a>
+                <a href="vodic.html"><img class="ikona" src="media/ikone/vodic.svg" alt=""> Vodič</a>
+            </nav>
+            <a id="obavijesti" class="ikonski" href="zalihe.html#nabava" aria-label="Dijelovi za nabavu">
+                <img class="ikona" src="media/ikone/zvono.svg" alt="">
+            </a>
+        </div>
+    </header>
+    <main id="sadrzaj" class="sirina">
+        <a class="poveznica natrag" id="povratak" href="projekti.html#led">
+            <span class="ikona" aria-hidden="true">←</span>
+            Povratak na projekt
+        </a>
+        <div class="naslov">
+            <div>
+                <h1 id="naslov-lista">LED signalizacija</h1>
+                <p>Radni list za pripremu probnog spoja.</p>
             </div>
-        </header>
-        <main id="glavni-sadrzaj" tabindex="-1">
-            <a class="samo-zaslon povratna-poveznica" href="projekti.html#projekt-led-signalizacija">← Povratak na projekt</a>
-            <section class="uvod-radnog-lista" aria-labelledby="naslov-radnog-lista">
-                <div>
-                    <h1 id="naslov-radnog-lista">Radni list · LED signalizacija</h1>
-                    <p>Pripremi dijelove i isplaniraj sljedeći probni spoj signalne lampice.</p>
-                </div>
-                <aside class="uputa-za-ispis samo-zaslon" aria-label="Uputa za ispis">
-                    <button class="gumb-ocisti" type="button" onclick="window.print()">Ispiši radni list</button>
-                    <p>U prozoru za ispis možeš ga spremiti i kao PDF.</p>
-                </aside>
-            </section>
-            <section class="panel-radnog-lista" aria-labelledby="naslov-popisa">
-                <h2 id="naslov-popisa">Popis dijelova</h2>
-                <p>Ogledni plan uključuje rezervne otpornike. Ovaj popis ne mijenja stanje zalihe.</p>
-                <div
-                    class="omotac-tablice"
-                    role="region"
-                    aria-label="Popis dijelova za LED signalizaciju"
-                    tabindex="0"
-                >
+            <button class="gumb" type="button" onclick="window.print()">
+                <img class="ikona" src="media/ikone/ispis.svg" alt="">
+                Ispiši radni list
+            </button>
+        </div>
+        <div class="tok">
+            <section class="panel">
+                <h2>Popis dijelova</h2>
+                <p id="izvor-plana">Ogledni popis za jedan probni spoj. Označi što si pripremio prije izrade.</p>
+                <div class="tablica odmak" role="region" aria-label="Količine za projekt" tabindex="0">
                     <table>
-                        <caption>Količine u komadima prema oglednom stanju u Evidentu</caption>
-                        <thead>
-                            <tr>
-                                <th scope="col">Komponenta</th>
-                                <th scope="col" class="broj">Potrebno</th>
-                                <th scope="col" class="broj">Na zalihi</th>
-                                <th scope="col" class="broj">Za nabavu</th>
-                            </tr>
-                        </thead>
+                        <thead><tr><th>Dio</th><th>Komada</th><th>Pripremljeno</th></tr></thead>
                         <tbody>
-                            <tr>
-                                <th scope="row">Otpornik 220 Ω</th>
-                                <td class="broj">3</td>
-                                <td class="broj">12</td>
-                                <td class="broj">0</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Crvena LED dioda</th>
-                                <td class="broj">1</td>
-                                <td class="broj">4</td>
-                                <td class="broj">0</td>
-                            </tr>
+                            <tr><td>Otpornik 220 Ω</td><td>1</td><td><input type="checkbox" aria-label="Otpornik"></td></tr>
+                            <tr><td>Crvena LED dioda</td><td>1</td><td><input type="checkbox" aria-label="LED dioda"></td></tr>
                         </tbody>
                     </table>
                 </div>
             </section>
-            <div class="raspored-pripreme">
-                <section class="panel-radnog-lista" aria-labelledby="naslov-provjere">
-                    <h2 id="naslov-provjere">Provjera prije izrade</h2>
-                    <p class="samo-zaslon">Označi dovršene korake. Odabiri se ne spremaju u Evidento.</p>
-                    <ul class="lista-provjere">
-                        <li>
-                            <label>
-                                <input type="checkbox" name="prikupljeni-dijelovi">
-                                <span>Prikupio sam dijelove s popisa.</span>
-                            </label>
-                        </li>
-                        <li>
-                            <label>
-                                <input type="checkbox" name="pripremljen-alat">
-                                <span>Pripremio sam probnu pločicu i spojne žice.</span>
-                            </label>
-                        </li>
-                        <li>
-                            <label>
-                                <input type="checkbox" name="provjeren-spoj">
-                                <span>Provjerio sam smjer LED diode i redoslijed spoja.</span>
-                            </label>
-                        </li>
+            <div class="par">
+                <section class="panel">
+                    <h2>Provjera prije izrade</h2>
+                    <ul class="provjera">
+                        <li><label><input type="checkbox">Prikupio sam dijelove s popisa.</label></li>
+                        <li><label><input type="checkbox">Pripremio sam probnu pločicu i spojne žice.</label></li>
+                        <li><label><input type="checkbox">Provjerio sam smjer LED diode i redoslijed spoja.</label></li>
                     </ul>
+                    <p class="napomena">Oznake služe za ispis. Ne mijenjaju stanje zaliha.</p>
                 </section>
-                <section class="panel-radnog-lista" aria-labelledby="naslov-skice">
-                    <h2 id="naslov-skice">Skica spoja</h2>
-                    <figure class="skica-radnog-lista">
+                <section class="panel">
+                    <h2>Skica primjera</h2>
+                    <figure>
                         <div class="okvir-skice">
-                            <iframe
-                                class="samo-zaslon"
-                                src="media/skica-led-signalizacije.svg"
-                                title="Skica serijskog spoja otpornika i LED diode"
-                                width="600"
-                                height="180"
-                                sandbox
-                            ></iframe>
-                            <img
-                                class="samo-ispis"
-                                src="media/skica-led-signalizacije.svg"
-                                alt="Od pozitivnog priključka spoj ide kroz otpornik i LED diodu do negativnog priključka."
-                                width="600"
-                                height="180"
-                            >
+                            <iframe src="media/skica-led-signalizacije.svg" title="Serijski spoj otpornika i LED diode" sandbox></iframe>
+                            <img src="media/skica-led-signalizacije.svg" alt="Od pozitivnog priključka preko otpornika i LED diode do negativnog priključka.">
                         </div>
-                        <figcaption>Otpornik i LED dioda spojeni su serijski. Skica prikazuje jedan probni spoj.</figcaption>
+                        <figcaption>Otpornik i LED dioda spojeni su serijski.</figcaption>
                     </figure>
                 </section>
             </div>
-            <p class="samo-zaslon poveznica-na-potrosnju">
-                Kad završiš probu, <a href="projekti.html#projekt-led-signalizacija">zabilježi potrošnju u projektu</a>.
-            </p>
-        </main>
-        <footer id="podnozje">
-            <p>Made with love by Borna Bedić for AI alati u razvoju softvera</p>
-        </footer>
-    </body>
+        </div>
+    </main>
+    <footer class="sirina">
+        <span>Evidento · Borna Bedić</span><span>AI alati u razvoju softvera</span>
+    </footer>
+</body>
 </html>

@@ -1,162 +1,91 @@
 <!DOCTYPE html>
 <html lang="hr">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta
-            name="description"
-            content="Evidento — evidencija elektroničkih komponenti, projekti i edukativni alati."
-        >
-        <title>Projekti | Evidento</title>
-        <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-            rel="stylesheet"
-        >
-        <link rel="stylesheet" href="style.css">
-        <script src="evidencija.js" defer></script>
-        <script src="projekti.js" defer></script>
-    </head>
-    <body>
-        <a class="preskoci-navigaciju" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
-        <header id="zaglavlje">
-            <div class="sadrzaj-zaglavlja">
-                <a id="poveznica-logo" href="index.html">
-                    <img id="logo" src="media/evidento-logo.png" alt="Evidento početna" width="2172" height="724">
-                </a>
-                <nav id="navigacija" aria-label="Glavna navigacija">
-                    <a href="index.html">Početna</a>
-                    <a href="zalihe.html">Zalihe</a>
-                    <a href="projekti.html" aria-current="page">Projekti</a>
-                    <a href="alati.html">Alati</a>
-                    <a href="vodic.html">Vodič</a>
-                </nav>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Evidento – planiranje elektroničkih projekata, zalihe komponenti i alati za radionicu.">
+    <title>Projekti | Evidento</title>
+    <link rel="icon" href="media/znak.svg">
+    <link rel="stylesheet" href="style.css">
+    <script src="evidencija.js" defer></script>
+    <script src="projekti.js" defer></script>
+</head>
+<body>
+    <a class="preskoci" href="#sadrzaj">Preskoči na sadržaj</a>
+    <header class="zaglavlje">
+        <div class="sirina traka">
+            <a class="logo" href="index.html"><img src="media/znak.svg" alt="" width="34" height="34">Evidento</a>
+            <nav aria-label="Glavni izbornik">
+                <a href="index.html"><img class="ikona" src="media/ikone/pregled.svg" alt=""> Pregled</a>
+                <a href="projekti.html" aria-current="page"><img class="ikona" src="media/ikone/projekti.svg" alt=""> Projekti</a>
+                <a href="zalihe.html"><img class="ikona" src="media/ikone/zalihe.svg" alt=""> Zalihe</a>
+                <a href="alati.html"><img class="ikona" src="media/ikone/alati.svg" alt=""> Alati</a>
+                <a href="vodic.html"><img class="ikona" src="media/ikone/vodic.svg" alt=""> Vodič</a>
+            </nav>
+            <a id="obavijesti" class="ikonski" href="zalihe.html#nabava" aria-label="Dijelovi za nabavu">
+                <img class="ikona" src="media/ikone/zvono.svg" alt="">
+            </a>
+        </div>
+    </header>
+    <main id="sadrzaj" class="sirina">
+        <noscript>Uključi JavaScript za prikaz i unos podataka.</noscript>
+        <div class="naslov">
+            <div>
+                <h1>Projekti</h1>
+                <p>Odaberi projekt i provjeri imaš li sve potrebne dijelove.</p>
             </div>
-        </header>
-        <main id="glavni-sadrzaj" tabindex="-1">
-            <noscript><p>Za otvaranje i uređivanje projekata uključi JavaScript.</p></noscript>
+            <a class="gumb obrub" href="zalihe.html">Otvori zalihe →</a>
+        </div>
 
-            <div id="pregled-projekata" hidden>
-                <div class="naslov-radionice">
-                    <div>
-                        <h1>Moji projekti</h1>
-                        <p>Otvori projekt i nastavi s dijelovima koje koristiš.</p>
-                    </div>
-                    <a class="gumb-glavni" href="#novi-projekt">Novi projekt</a>
+        <div class="stupci">
+            <section class="panel">
+                <h2>Plan i potrošnja</h2>
+                <label class="odabir">Projekt
+                    <select id="projekt">
+                        <option value="led">LED signalizacija</option>
+                        <option value="semafor">Semafor</option>
+                        <option value="plocica">Testna pločica</option>
+                    </select>
+                </label>
+                <div class="tablica odmak" tabindex="0" role="region" aria-label="Količine u komadima">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Dio</th>
+                                <th>Plan</th>
+                                <th>Utrošeno</th>
+                                <th>Zaliha</th>
+                                <th>Nedostaje</th>
+                            </tr>
+                        </thead>
+                        <tbody id="plan"></tbody>
+                    </table>
                 </div>
+                <p id="prazno" hidden>U ovom projektu još nema dijelova.</p>
+                <p class="napomena">Sve su količine u komadima. Plan ne rezervira zalihu.</p>
+            </section>
 
-                <div class="mreza-projekata" id="popis-projekata"></div>
-                <template id="predlozak-projekta">
-                    <article class="kartica-projekta">
-                        <span class="status"></span>
-                        <h2></h2>
-                        <p></p>
-                        <small class="podaci-kartice"></small>
-                        <a class="poveznica-kartice">Otvori projekt <span aria-hidden="true">→</span></a>
-                    </article>
-                </template>
-
-                <section id="novi-projekt" aria-labelledby="naslov-novog-projekta" hidden>
-                    <h2 id="naslov-novog-projekta">Novi projekt</h2>
-                    <form id="forma-projekta" class="forma-evidencije obrazac-radionice">
-                        <p class="polje-puna-sirina">
-                            <label for="naziv-projekta">Naziv projekta</label>
-                            <input type="text" id="naziv-projekta" name="naziv" maxlength="80" required>
-                        </p>
-                        <p class="polje-puna-sirina">
-                            <label for="opis-projekta">Kratak opis (neobavezno)</label>
-                            <textarea id="opis-projekta" name="opis" rows="2" maxlength="300"></textarea>
-                        </p>
-                        <p>
-                            <label for="status-projekta">Status</label>
-                            <select id="status-projekta" name="status">
-                                <option>Planirano</option>
-                                <option>U izradi</option>
-                                <option>Završeno</option>
-                            </select>
-                        </p>
-                        <p>
-                            <label for="datum-projekta">Datum početka (neobavezno)</label>
-                            <input type="date" id="datum-projekta" name="datum">
-                        </p>
-                        <p>
-                            <label for="boja-projekta">Boja projekta</label>
-                            <input type="color" id="boja-projekta" name="boja" value="#5ee0b5">
-                        </p>
-                        <div class="radnje-forme">
-                            <button class="gumb-glavni" type="submit">Stvori projekt</button>
-                            <a class="gumb-ocisti" href="projekti.html">Odustani</a>
-                            <span class="uputa-forme" id="poruka-novog-projekta" role="status"></span>
-                        </div>
-                    </form>
-                </section>
-            </div>
-
-            <div id="radni-prostor-projekta" hidden>
-                <a class="povratna-poveznica" href="#">← Svi projekti</a>
-                <div class="naslov-radionice zaglavlje-projekta">
-                    <div>
-                        <span class="status" id="prikaz-statusa"></span>
-                        <h1 id="prikaz-naziva-projekta" tabindex="-1"></h1>
-                        <p id="prikaz-opisa-projekta"></p>
-                        <small class="pomoc-polja" id="prikaz-datuma-projekta" hidden></small>
-                    </div>
-                    <a class="gumb-ocisti" id="poveznica-radnog-lista" href="radni-list-led.html" hidden>Otvori radni list</a>
-                </div>
-
-                <div class="radionica-zaliha" id="dijelovi-projekta">
-                    <section aria-labelledby="naslov-dijelova-projekta">
-                        <h2 id="naslov-dijelova-projekta">Dijelovi projekta</h2>
-                        <p class="opis-sekcije" id="prazan-plan">Dijelovi se pojavljuju nakon što ih isplaniraš ili upišeš potrošnju.</p>
-                        <div id="omotac-dijelova-projekta" class="omotac-tablice" role="region" aria-label="Dijelovi projekta" tabindex="0" hidden>
-                            <table id="tablica-dijelova-projekta">
-                                <thead>
-                                    <tr>
-                                        <th scope="col">Dio</th>
-                                        <th scope="col" class="broj">Plan</th>
-                                        <th scope="col" class="broj">Potrošeno</th>
-                                        <th scope="col" class="broj">Na zalihi</th>
-                                    </tr>
-                                </thead>
-                                <tbody></tbody>
-                            </table>
-                        </div>
-                    </section>
-
-                    <section aria-labelledby="naslov-rada-s-dijelovima">
-                        <h2 id="naslov-rada-s-dijelovima">Upiši plan ili potrošnju</h2>
-                        <p class="opis-sekcije">Odaberi dio u obrascu ili klikni njegov naziv u tablici.</p>
-                        <form id="forma-dijela-projekta" class="forma-evidencije obrazac-radionice">
-                            <p>
-                                <label for="dio-projekta">Dio</label>
-                                <select id="dio-projekta" name="dio" aria-describedby="stanje-odabranog-dijela" required></select>
-                                <small class="pomoc-polja" id="stanje-odabranog-dijela"></small>
-                            </p>
-                            <p>
-                                <label for="kolicina-dijela-projekta">Komada</label>
-                                <input type="number" id="kolicina-dijela-projekta" name="kolicina" min="1" max="1000" required>
-                            </p>
-                            <div class="radnje-forme">
-                                <div class="gumbi-forme">
-                                    <button class="gumb-ocisti" type="submit" name="radnja" value="plan">Postavi plan</button>
-                                    <button class="gumb-glavni" type="submit" name="radnja" value="potrosnja">Zabilježi potrošnju</button>
-                                </div>
-                                <p class="uputa-forme polje-puna-sirina poruka-obrasca" id="poruka-dijela" role="status"></p>
-                            </div>
-                        </form>
-                        <p class="pomoc-polja">Zaliha se smanjuje kad zabilježiš potrošnju.</p>
-                        <a class="poveznica-kartice" href="zalihe.html#unos-nabave">Upiši nabavu na Zalihama <span aria-hidden="true">→</span></a>
-                    </section>
-                </div>
-
-                <section aria-labelledby="naslov-povijesti-projekta">
-                    <h2 id="naslov-povijesti-projekta">Povijest ovog projekta</h2>
-                    <p class="opis-sekcije" id="prazna-povijest">Još nema promjena na projektu.</p>
-                    <ul class="povijest-projekta" id="popis-povijesti-projekta"></ul>
-                </section>
-            </div>
-        </main>
-        <footer id="podnozje">
-            <p>Made with love by Borna Bedić for AI alati u razvoju softvera</p>
-        </footer>
-    </body>
+            <section class="panel">
+                <h2>Unos dijelova</h2>
+                <form id="obrazac-plana" class="obrazac odmak">
+                    <label>Dio
+                        <select id="dio" required>
+                            <option value="">Odaberi dio</option>
+                        </select>
+                    </label>
+                    <label>Količina (kom.)
+                        <input type="number" id="kolicina" min="0" max="1000" required disabled>
+                    </label>
+                    <button class="gumb" type="submit">Postavi plan</button>
+                    <button class="gumb obrub" id="potrosnja" type="button">Zabilježi potrošnju</button>
+                    <p class="poruka" id="poruka" role="status"></p>
+                </form>
+                <p class="napomena">U plan upiši ukupnu potrebu, a u potrošnju samo ono što si upravo ugradio.</p>
+            </section>
+        </div>
+    </main>
+    <footer class="sirina">
+        <span>Evidento · Borna Bedić</span><span>AI alati u razvoju softvera</span>
+    </footer>
+</body>
 </html>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <linearGradient id="boja"><stop stop-color="#048653"/><stop offset=".4" stop-color="#3ee98c"/><stop offset="1" stop-color="#048653"/></linearGradient>
+  <g transform="rotate(32 32 32)">
+    <path d="M27 29v30m10-30v24" stroke="#799097" stroke-linecap="round" stroke-width="3.5"/>
+    <path d="M26.5 31v27M36.5 31v21" stroke="#d7dee2" stroke-width="1.3"/>
+    <path d="M19 33V17a13 13 0 1 1 26 0v16Z" fill="url(#boja)" stroke="#048653"/>
+    <path d="M23 23v-6a9 9 0 0 1 4-7" fill="none" stroke="#fff" opacity=".8" stroke-linecap="round" stroke-width="3"/>
+    <path d="m27 31 1-7h4l3-4h5v11" fill="#222" opacity=".23"/>
+    <rect x="16" y="30" width="32" height="6" rx="2.5" fill="url(#boja)" stroke="#048653"/>
+  </g>
+</svg>

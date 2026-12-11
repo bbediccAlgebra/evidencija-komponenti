@@ -1,133 +1,80 @@
 <!DOCTYPE html>
 <html lang="hr">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta
-            name="description"
-            content="Evidento — evidencija elektroničkih komponenti, projekti i edukativni alati."
-        >
-        <title>Zalihe | Evidento</title>
-        <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-            rel="stylesheet"
-        >
-        <link rel="stylesheet" href="style.css">
-        <script src="evidencija.js" defer></script>
-        <script src="zalihe.js" defer></script>
-    </head>
-    <body>
-        <a class="preskoci-navigaciju" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
-        <header id="zaglavlje">
-            <div class="sadrzaj-zaglavlja">
-                <a id="poveznica-logo" href="index.html">
-                    <img id="logo" src="media/evidento-logo.png" alt="Evidento početna" width="2172" height="724">
-                </a>
-                <nav id="navigacija" aria-label="Glavna navigacija">
-                    <a href="index.html">Početna</a>
-                    <a href="zalihe.html" aria-current="page">Zalihe</a>
-                    <a href="projekti.html">Projekti</a>
-                    <a href="alati.html">Alati</a>
-                    <a href="vodic.html">Vodič</a>
-                </nav>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Evidento – planiranje elektroničkih projekata, zalihe komponenti i alati za radionicu.">
+    <title>Zalihe | Evidento</title>
+    <link rel="icon" href="media/znak.svg">
+    <link rel="stylesheet" href="style.css">
+    <script src="evidencija.js" defer></script>
+    <script src="zalihe.js" defer></script>
+</head>
+<body>
+    <a class="preskoci" href="#sadrzaj">Preskoči na sadržaj</a>
+    <header class="zaglavlje">
+        <div class="sirina traka">
+            <a class="logo" href="index.html"><img src="media/znak.svg" alt="" width="34" height="34">Evidento</a>
+            <nav aria-label="Glavni izbornik">
+                <a href="index.html"><img class="ikona" src="media/ikone/pregled.svg" alt=""> Pregled</a>
+                <a href="projekti.html"><img class="ikona" src="media/ikone/projekti.svg" alt=""> Projekti</a>
+                <a href="zalihe.html" aria-current="page"><img class="ikona" src="media/ikone/zalihe.svg" alt=""> Zalihe</a>
+                <a href="alati.html"><img class="ikona" src="media/ikone/alati.svg" alt=""> Alati</a>
+                <a href="vodic.html"><img class="ikona" src="media/ikone/vodic.svg" alt=""> Vodič</a>
+            </nav>
+            <a id="obavijesti" class="ikonski" href="zalihe.html#nabava" aria-label="Dijelovi za nabavu">
+                <img class="ikona" src="media/ikone/zvono.svg" alt="">
+            </a>
+        </div>
+    </header>
+    <main id="sadrzaj" class="sirina">
+        <noscript>Uključi JavaScript za prikaz i unos podataka.</noscript>
+        <div class="naslov">
+            <div>
+                <h1>Zalihe</h1>
+                <p>Provjeri stanje dijelova i dodaj nabavljene komade.</p>
             </div>
-        </header>
-        <main id="glavni-sadrzaj" tabindex="-1">
-            <div class="naslov-radionice">
-                <div>
-                    <h1>Zalihe</h1>
-                    <p>Pronađi dio, provjeri količinu i upiši nabavu.</p>
+            <a class="gumb obrub" href="projekti.html">Otvori projekte →</a>
+        </div>
+
+        <div class="stupci">
+            <section class="panel">
+                <div class="vrh-panela">
+                    <h2>Popis dijelova</h2>
+                    <label><input id="samo-nabava" type="checkbox">Samo za nabavu</label>
                 </div>
-                <button class="gumb-glavni" id="gumb-novog-dijela" type="button" hidden>+ Novi dio</button>
-            </div>
-            <noscript><p>Za pregled i unos zalihe uključi JavaScript.</p></noscript>
+                <div class="tablica" tabindex="0" role="region" aria-label="Količine dijelova">
+                    <table>
+                        <thead>
+                            <tr><th>Dio</th><th>Komada</th><th>Stanje</th></tr>
+                        </thead>
+                        <tbody id="redovi"></tbody>
+                    </table>
+                </div>
+                <p id="prazno" hidden>Svih dijelova ima dovoljno.</p>
+                <p class="napomena">Na popisu za nabavu su dijelovi kojih ima pet ili manje.</p>
+            </section>
 
-            <div class="raspored-inventara" id="pregled-zalihe" hidden>
-                <section id="trenutno-stanje" aria-labelledby="naslov-stanja">
-                    <h2 id="naslov-stanja">Dijelovi</h2>
-                    <div class="filtri-zalihe">
-                        <div>
-                            <label for="pretraga-zalihe">Pretraži dijelove</label>
-                            <input type="search" id="pretraga-zalihe" placeholder="Npr. otpornik ili LED">
-                        </div>
-                        <div>
-                            <label for="filtar-zalihe">Dostupnost</label>
-                            <select id="filtar-zalihe">
-                                <option value="svi">Svi dijelovi</option>
-                                <option value="dostupni">Na zalihi</option>
-                                <option value="nedostaju">Nema na zalihi</option>
-                            </select>
-                        </div>
-                    </div>
-                    <p class="pomoc-polja broj-rezultata" id="broj-dijelova" role="status"></p>
-                    <p class="prazan-prikaz" id="prazna-zaliha" hidden>Promijeni pretragu ili dostupnost da vidiš dijelove.</p>
-                    <div id="omotac-zalihe" class="omotac-tablice" role="region" aria-label="Dostupni dijelovi" tabindex="0">
-                        <table id="tablica-zaliha">
-                            <thead>
-                                <tr>
-                                    <th scope="col">Dio</th>
-                                    <th scope="col" class="broj">Komada</th>
-                                    <th scope="col" class="radnja-retka">Nabava</th>
-                                </tr>
-                            </thead>
-                            <tbody></tbody>
-                        </table>
-                    </div>
-                </section>
-
-                <section id="unos-nabave" aria-labelledby="naslov-nabave">
-                    <h2 id="naslov-nabave">Upiši nabavu</h2>
-                    <p class="opis-sekcije" id="uputa-nabave">Odaberi dio ili ga pronađi na popisu i klikni Dodaj.</p>
-                    <form id="forma-nabave" class="forma-evidencije obrazac-radionice">
-                        <p>
-                            <label for="nabavljeni-dio">Koji dio?</label>
-                            <select id="nabavljeni-dio" name="dio" required></select>
-                        </p>
-                        <fieldset id="polja-novog-dijela" class="dodatna-polja polje-puna-sirina" hidden disabled>
-                            <legend>Dio koji nije na popisu</legend>
-                            <label for="naziv-komponente">Naziv dijela</label>
-                            <input type="text" id="naziv-komponente" name="naziv" maxlength="100" required>
-                            <p>
-                                <label for="kategorija-komponente">Vrsta dijela</label>
-                                <select id="kategorija-komponente" name="vrsta" required>
-                                    <option value="">Odaberi vrstu</option>
-                                    <option>Otpornik</option>
-                                    <option>Kondenzator</option>
-                                    <option>LED dioda</option>
-                                    <option>Ostalo</option>
-                                </select>
-                            </p>
-                            <details>
-                                <summary>Fotografija i prag zalihe</summary>
-                                <p class="pomoc-polja">Probna polja za kasniju verziju evidencije.</p>
-                                <p>
-                                    <label for="fotografija-komponente">Fotografija dijela</label>
-                                    <input type="file" id="fotografija-komponente" accept="image/jpeg,image/png,image/webp">
-                                </p>
-                                <p>
-                                    <label for="prag-niske-zalihe">Prag niske zalihe</label>
-                                    <span class="odabir-praga">
-                                        <input type="range" id="prag-niske-zalihe" min="0" max="20" value="5">
-                                        <output id="vrijednost-praga" for="prag-niske-zalihe">5</output>
-                                    </span>
-                                </p>
-                            </details>
-                        </fieldset>
-                        <p>
-                            <label for="nabavljena-kolicina">Koliko komada dodaješ?</label>
-                            <input type="number" id="nabavljena-kolicina" name="kolicina" min="1" max="1000" required>
-                        </p>
-                        <div class="radnje-forme">
-                            <input id="potvrda-nabave" class="gumb-glavni" type="submit" value="Dodaj komade">
-                            <p class="uputa-forme poruka-obrasca" id="poruka-nabave" role="status"></p>
-                        </div>
-                    </form>
-                    <a class="poveznica-kartice" href="projekti.html">Potrošnju upiši u projektu <span aria-hidden="true">→</span></a>
-                </section>
-            </div>
-        </main>
-        <footer id="podnozje">
-            <p>Made with love by Borna Bedić for AI alati u razvoju softvera</p>
-        </footer>
-    </body>
+            <section class="panel">
+                <h2>Upiši nabavu</h2>
+                <form id="nabava" class="obrazac odmak">
+                    <label>Dio
+                        <select id="dio" required>
+                            <option value="">Odaberi dio</option>
+                        </select>
+                    </label>
+                    <label>Nabavljena količina (kom.)
+                        <input type="number" id="kolicina" min="1" max="1000" required>
+                    </label>
+                    <input class="gumb" type="submit" value="Dodaj komade">
+                    <p id="poruka" class="poruka" role="status"></p>
+                </form>
+                <p class="napomena">Potrošnju upiši u <a href="projekti.html">projektu</a> u kojem si ugradio dio.</p>
+            </section>
+        </div>
+    </main>
+    <footer class="sirina">
+        <span>Evidento · Borna Bedić</span><span>AI alati u razvoju softvera</span>
+    </footer>
+</body>
 </html>

@@ -1,78 +1,121 @@
 <!DOCTYPE html>
 <html lang="hr">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta
-            name="description"
-            content="Evidento — evidencija elektroničkih komponenti, projekti i edukativni alati."
-        >
-        <title>Početna | Evidento</title>
-        <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-            rel="stylesheet"
-        >
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <a class="preskoci-navigaciju" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
-        <header id="zaglavlje">
-            <div class="sadrzaj-zaglavlja">
-                <a id="poveznica-logo" href="index.html">
-                    <img id="logo" src="media/evidento-logo.png" alt="Evidento početna" width="2172" height="724">
-                </a>
-                <nav id="navigacija" aria-label="Glavna navigacija">
-                    <a href="index.html" aria-current="page">Početna</a>
-                    <a href="zalihe.html">Zalihe</a>
-                    <a href="projekti.html">Projekti</a>
-                    <a href="alati.html">Alati</a>
-                    <a href="vodic.html">Vodič</a>
-                </nav>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Evidento – planiranje elektroničkih projekata, zalihe komponenti i alati za radionicu.">
+    <title>Pregled | Evidento</title>
+    <link rel="icon" href="media/znak.svg">
+    <link rel="stylesheet" href="style.css">
+    <script src="evidencija.js" defer></script>
+    <script src="pregled.js" defer></script>
+</head>
+<body>
+    <a class="preskoci" href="#sadrzaj">Preskoči na sadržaj</a>
+    <header class="zaglavlje">
+        <div class="sirina traka">
+            <a class="logo" href="index.html"><img src="media/znak.svg" alt="" width="34" height="34">Evidento</a>
+            <nav aria-label="Glavni izbornik">
+                <a href="index.html" aria-current="page"><img class="ikona" src="media/ikone/pregled.svg" alt=""> Pregled</a>
+                <a href="projekti.html"><img class="ikona" src="media/ikone/projekti.svg" alt=""> Projekti</a>
+                <a href="zalihe.html"><img class="ikona" src="media/ikone/zalihe.svg" alt=""> Zalihe</a>
+                <a href="alati.html"><img class="ikona" src="media/ikone/alati.svg" alt=""> Alati</a>
+                <a href="vodic.html"><img class="ikona" src="media/ikone/vodic.svg" alt=""> Vodič</a>
+            </nav>
+            <a id="obavijesti" class="ikonski" href="zalihe.html#nabava" aria-label="Dijelovi za nabavu">
+                <img class="ikona" src="media/ikone/zvono.svg" alt="">
+            </a>
+        </div>
+    </header>
+    <main id="sadrzaj" class="sirina">
+        <noscript>Uključi JavaScript za prikaz i unos podataka.</noscript>
+        <section class="uvod">
+            <div class="prikaz-dijelova" aria-hidden="true">
+                <img src="media/evidento-komponente-centar.png" width="1536" height="1024" fetchpriority="high" alt="">
             </div>
-        </header>
-        <main id="glavni-sadrzaj" tabindex="-1">
-            <section id="uvod-pocetne" aria-labelledby="naslov-uvoda">
-                <div class="pozadina-uvoda">
-                    <img class="slika-uvoda" src="media/evidento-komponente-orbita-v4.png" alt="Dekorativni kružni raspored elektroničkih komponenti sa zelenim osvjetljenjem." width="1254" height="1254" fetchpriority="high">
+            <div class="uvodni-tekst">
+                <div class="datum">
+                    <img class="ikona" src="media/ikone/projekti.svg" alt="">
+                    <span>Elektronički projekti i zalihe</span>
                 </div>
-                <div class="tekst-uvoda">
-                    <h1 id="naslov-uvoda">Od prvog dijela.<br>Do gotovog projekta.</h1>
-                    <p class="uvodni-tekst">Isplaniraj elektronički projekt, provjeri dostupne dijelove i zabilježi što si ugradio.</p>
-                    <a class="gumb-glavni otvori-projekte" href="projekti.html">Otvori projekte <span aria-hidden="true">→</span></a>
+                <h1>Moja radionica</h1>
+                <dl class="brojke">
+                    <div><dt>Projekti</dt><dd>3</dd></div>
+                    <div><dt>Vrste dijelova</dt><dd id="broj-vrsta"></dd></div>
+                    <div><dt>Ukupno komada</dt><dd id="broj-komada"></dd></div>
+                </dl>
+                <div class="radnje">
+                    <a class="gumb" href="projekti.html">
+                        Otvori projekte →
+                    </a>
+                    <a class="gumb obrub" href="zalihe.html">
+                        <img class="ikona" src="media/ikone/zalihe.svg" alt="">
+                        Upiši nabavu
+                    </a>
                 </div>
+            </div>
+        </section>
+        <div class="pregled">
+            <section class="panel">
+                <div class="vrh-panela">
+                    <h2>Moji projekti</h2>
+                    <a class="poveznica" href="projekti.html">
+                        Plan
+                        <span class="ikona" aria-hidden="true">→</span>
+                    </a>
+                </div>
+                <a class="red-projekta" href="projekti.html#led">
+                    <span class="znak-projekta"><img src="media/crvena.svg" alt="" width="40" height="40"></span>
+                    <span class="ime-projekta"><strong>LED signalizacija</strong><small>Signalna lampica s otpornikom</small></span>
+                    <span class="ikona" aria-hidden="true">›</span>
+                </a>
+                <a class="red-projekta" href="projekti.html#semafor">
+                    <span class="znak-projekta"><img src="media/semafor.svg" alt="" width="40" height="40"></span>
+                    <span class="ime-projekta"><strong>Semafor</strong><small>Tri boje svjetlosnog signala</small></span>
+                    <span class="ikona" aria-hidden="true">›</span>
+                </a>
+                <a class="red-projekta" href="projekti.html#plocica">
+                    <span class="znak-projekta"><img src="media/plocica.svg" alt="" width="40" height="40"></span>
+                    <span class="ime-projekta"><strong>Testna pločica</strong><small>Vježba s kondenzatorom</small></span>
+                    <span class="ikona" aria-hidden="true">›</span>
+                </a>
             </section>
-            <section class="pocetni-pregled" aria-labelledby="naslov-pregleda">
-                <div class="naslov-sekcije">
-                    <h2 id="naslov-pregleda">Zalihe i alati</h2>
+            <section class="panel">
+                <div class="vrh-panela">
+                    <h2>Za nabavu <span class="brojac" id="broj-nabave"></span></h2>
+                    <a class="poveznica" href="zalihe.html#nabava">
+                        Zalihe
+                        <span class="ikona" aria-hidden="true">→</span>
+                    </a>
                 </div>
-                <div class="kartice-pocetne">
-                    <article class="kartica-pocetne">
-                        <h3>Provjeri zalihe</h3>
-                        <p>Provjeri koliko dijelova imaš i dodaj ono što si nabavio.</p>
-                        <a class="gumb-ocisti" href="zalihe.html">Otvori zalihe <span aria-hidden="true">→</span></a>
-                    </article>
-                    <article class="kartica-pocetne">
-                        <h3>Istraži alate</h3>
-                        <p>Isprobaj čitač oznaka otpornika i nauči što znače obojeni prstenovi.</p>
-                        <a class="gumb-ocisti" href="alati.html">Otvori alate <span aria-hidden="true">→</span></a>
-                    </article>
-                </div>
-                <p class="poveznica-pomoci">Tek upoznaješ elektroniku? <a href="vodic.html">Kreni od vodiča kroz komponente.</a></p>
+                <table class="nabava-pregled" aria-label="Dijelovi kojih ima pet ili manje">
+                    <tbody id="za-nabavu"></tbody>
+                </table>
+                <p id="dovoljno" hidden>Svih dijelova ima dovoljno.</p>
             </section>
-            <section class="objasnjenje-logike" aria-labelledby="naslov-logike">
-                <div>
-                    <h2 id="naslov-logike">Kako raditi na projektu</h2>
-                    <p>U projektu vidiš plan, dosadašnju potrošnju i dostupne dijelove.</p>
-                </div>
-                <ol class="tijek-rada">
-                    <li><strong>Odaberi projekt</strong><span>Zapiši što trebaš za izradu.</span></li>
-                    <li><strong>Provjeri dijelove</strong><span>Usporedi svoj plan sa zalihom.</span></li>
-                    <li><strong>Zabilježi potrošnju</strong><span>Upiši koliko si komada iskoristio u projektu.</span></li>
-                </ol>
-            </section>
-        </main>
-        <footer id="podnozje">
-            <p>Made with love by Borna Bedić for AI alati u razvoju softvera</p>
-        </footer>
-    </body>
+        </div>
+        <section class="precaci">
+            <h2>Brzi pristup</h2>
+            <div class="tri">
+                <a href="otpornici.html">
+                    <span class="mali-otpornik"></span>Čitač otpornika
+                    <span class="ikona" aria-hidden="true">↗</span>
+                </a>
+                <a href="radni-list-led.html">
+                    <img class="ikona" src="media/ikone/popis.svg" alt="">
+                    Radni list za LED
+                    <span class="ikona" aria-hidden="true">↗</span>
+                </a>
+                <a href="vodic.html">
+                    <img class="ikona" src="media/ikone/vodic.svg" alt="">
+                    Vodič kroz dijelove
+                    <span class="ikona" aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </section>
+    </main>
+    <footer class="sirina">
+        <span>Evidento · Borna Bedić</span><span>AI alati u razvoju softvera</span>
+    </footer>
+</body>
 </html>

@@ -1,101 +1,69 @@
 <!DOCTYPE html>
 <html lang="hr">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta
-            name="description"
-            content="Evidento — evidencija elektroničkih komponenti, projekti i edukativni alati."
-        >
-        <title>Alati | Evidento</title>
-        <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-            rel="stylesheet"
-        >
-        <link rel="stylesheet" href="style.css">
-        <link rel="stylesheet" href="otpornici-stilovi.css">
-    </head>
-    <body>
-        <a class="preskoci-navigaciju" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
-        <header id="zaglavlje">
-            <div class="sadrzaj-zaglavlja">
-                <a id="poveznica-logo" href="index.html">
-                    <img id="logo" src="media/evidento-logo.png" alt="Evidento početna" width="2172" height="724">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Evidento – planiranje elektroničkih projekata, zalihe komponenti i alati za radionicu.">
+    <title>Alati | Evidento</title>
+    <link rel="icon" href="media/znak.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="otpornici-stilovi.css">
+</head>
+<body>
+    <a class="preskoci" href="#sadrzaj">Preskoči na sadržaj</a>
+    <header class="zaglavlje">
+        <div class="sirina traka">
+            <a class="logo" href="index.html"><img src="media/znak.svg" alt="" width="34" height="34">Evidento</a>
+            <nav aria-label="Glavni izbornik">
+                <a href="index.html"><img class="ikona" src="media/ikone/pregled.svg" alt=""> Pregled</a>
+                <a href="projekti.html"><img class="ikona" src="media/ikone/projekti.svg" alt=""> Projekti</a>
+                <a href="zalihe.html"><img class="ikona" src="media/ikone/zalihe.svg" alt=""> Zalihe</a>
+                <a href="alati.html" aria-current="page"><img class="ikona" src="media/ikone/alati.svg" alt=""> Alati</a>
+                <a href="vodic.html"><img class="ikona" src="media/ikone/vodic.svg" alt=""> Vodič</a>
+            </nav>
+            <a id="obavijesti" class="ikonski" href="zalihe.html#nabava" aria-label="Dijelovi za nabavu">
+                <img class="ikona" src="media/ikone/zvono.svg" alt="">
+            </a>
+        </div>
+    </header>
+    <main id="sadrzaj" class="sirina">
+        <div class="naslov">
+            <div>
+                <h1>Alati</h1>
+                <p>Odaberi alat za svoju vježbu iz elektronike.</p>
+            </div>
+            <a href="vodic.html" class="gumb obrub">
+                <img class="ikona" src="media/ikone/vodic.svg" alt="">
+                Vodič kroz dijelove
+            </a>
+        </div>
+        <div class="par">
+            <section class="panel clanak istaknuto">
+                <div class="scena" aria-hidden="true">
+                    <div class="model">
+                        <div class="otpornik">
+                            <span class="prsten"></span><span class="prsten"></span>
+                            <span class="prsten"></span><span class="prsten"></span>
+                        </div>
+                    </div>
+                </div>
+                <h2>Čitač otpornika</h2>
+                <p>Odaberi jedan od pet primjera i pogledaj kako iz obojenih prstenova dobivaš otpor.</p>
+                <a class="gumb" href="otpornici.html">
+                    Otvori čitač
+                    <span class="ikona" aria-hidden="true">→</span>
                 </a>
-                <nav id="navigacija" aria-label="Glavna navigacija">
-                    <a href="index.html">Početna</a>
-                    <a href="zalihe.html">Zalihe</a>
-                    <a href="projekti.html">Projekti</a>
-                    <a href="alati.html" aria-current="page">Alati</a>
-                    <a href="vodic.html">Vodič</a>
-                </nav>
-            </div>
-        </header>
-        <main id="glavni-sadrzaj" tabindex="-1">
-            <div class="naslov-radionice">
-                <div>
-                    <h1>Alati</h1>
-                    <p>Očitaj oznake na otporniku prije nego što ga odabereš za projekt.</p>
-                </div>
-            </div>
-            <section class="predstavljeni-alat" aria-labelledby="naslov-alata">
-                <div class="ilustracija-alata" aria-hidden="true">
-                    <div class="model-otpornika">
-                        <div class="zica-otpornika zica-lijevo"></div>
-                        <div class="tijelo-otpornika"><span class="prsten-otpornika prvi-prsten"></span><span class="prsten-otpornika drugi-prsten"></span><span class="prsten-otpornika treci-prsten"></span><span class="prsten-otpornika cetvrti-prsten"></span></div>
-                        <div class="zica-otpornika zica-desno"></div>
-                    </div>
-                    <span class="vrijednost-alata">220 Ω <small>±5%</small></span>
-                </div>
-                <div class="opis-alata">
-                    <h2 id="naslov-alata">Čitač oznaka otpornika</h2>
-                    <p>Usporedi boje prstenova s pet pripremljenih primjera. Promijeni pogled i poveži boje s vrijednošću otpora.</p>
-                    <ul class="popis-mogucnosti">
-                        <li>Pet primjera od 220 Ω do 10 kΩ</li>
-                        <li>Tri pogleda na otpornik</li>
-                        <li>Objašnjenje množitelja i tolerancije</li>
-                    </ul>
-                    <a class="gumb-glavni" href="otpornici.html">Otvori čitač <span aria-hidden="true">→</span></a>
-                </div>
             </section>
-            <section class="unos-panel" aria-labelledby="naslov-probnog-pin-a">
-                <div class="opis-unosa">
-                    <h2 id="naslov-probnog-pin-a">Provjera formata PIN-a</h2>
-                    <p id="uputa-probnog-pin-a">Upiši četiri izmišljene znamenke. Preglednik provjerava format bez slanja PIN-a.</p>
-                </div>
-                <form class="forma-evidencije" method="get" action="alati.html#valjan-probni-pin">
-                    <p class="polje-puna-sirina">
-                        <label for="probni-pin">Probni PIN</label>
-                        <input
-                            type="password"
-                            id="probni-pin"
-                            inputmode="numeric"
-                            pattern="[0-9]{4}"
-                            maxlength="4"
-                            autocomplete="off"
-                            title="Upiši četiri znamenke od 0 do 9."
-                            aria-describedby="uputa-probnog-pin-a"
-                            required
-                        >
-                    </p>
-                    <div class="radnje-forme">
-                        <button class="gumb-glavni" type="submit">Provjeri format</button>
-                    </div>
-                    <p class="polje-puna-sirina rezultat-probnog-pin-a" id="valjan-probni-pin">
-                        Format je ispravan. Probni unos prihvaća četiri znamenke.
-                    </p>
-                </form>
+            <section class="panel clanak">
+                <img class="shema" src="media/skica-led-signalizacije.svg" alt="Shema spoja diode i otpornika">
+                <h2>Radni list za LED</h2>
+                <p>Pripremi dijelove, provjeri skicu i ispiši popis za vježbu.</p>
+                <a class="gumb obrub" href="radni-list-led.html">Otvori radni list →</a>
             </section>
-            <section class="most-do-vodica">
-                <div>
-                    <h2>Vodič kroz dijelove</h2>
-                    <p>U vodiču saznaj što rade otpornik, kondenzator i LED dioda.</p>
-                </div>
-                <a class="gumb-ocisti" href="vodic.html">Otvori vodič <span aria-hidden="true">→</span></a>
-            </section>
-        </main>
-        <footer id="podnozje">
-            <p>Made with love by Borna Bedić for AI alati u razvoju softvera</p>
-        </footer>
-    </body>
+        </div>
+    </main>
+    <footer class="sirina">
+        <span>Evidento · Borna Bedić</span><span>AI alati u razvoju softvera</span>
+    </footer>
+</body>
 </html>
